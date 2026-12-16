@@ -9,7 +9,7 @@
 <h2 class="list-heading">Posts</h2>
 <ul class="post-list">
     {%- for page in section.pages %}
-    {{ post_macros::item(page=page) }}
+    {{ <post_item page={page} /> }}
     {%- endfor %}
 </ul>
 {%- endif %}

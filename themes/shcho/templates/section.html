@@ -11,11 +11,15 @@
 </article>
 {%- endif %}
 
-{%- set listed_pages = paginator.pages | default(value=section.pages) -%}
+{%- if paginator is defined -%}
+{%- set listed_pages = paginator.pages -%}
+{%- else -%}
+{%- set listed_pages = section.pages -%}
+{%- endif -%}
 {%- if listed_pages %}
 <ul class="post-list">
     {%- for page in listed_pages %}
-    {{ post_macros::item(page=page) }}
+    {{ <post_item page={page} /> }}
     {%- endfor %}
 </ul>
 

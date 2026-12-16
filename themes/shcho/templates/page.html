@@ -8,7 +8,7 @@
 {%- if page.description %}
 <meta name="description" content="{{ page.description | markdown(inline=true) | striptags }}">
 {%- elif page.summary %}
-<meta name="description" content="{{ page.summary | striptags | truncate(value=160) }}">
+<meta name="description" content="{{ page.summary | striptags | truncate(length=160) }}">
 {%- endif %}
 {%- endblock %}
 
@@ -37,10 +37,10 @@
 {%- if page.higher or page.lower %}
 <nav class="post-nav" aria-label="Post navigation">
     {%- if page.higher %}
-    <a rel="prev" href="{{ page.higher.permalink | safe }}">&larr; {{ page.higher.title | truncate(value=42, end='…') }}</a>
+    <a rel="prev" href="{{ page.higher.permalink | safe }}">&larr; {{ page.higher.title | truncate(length=42, end='…') }}</a>
     {%- endif %}
     {%- if page.lower %}
-    <a class="post-nav-next" rel="next" href="{{ page.lower.permalink | safe }}">{{ page.lower.title | truncate(value=42, end='…') }} &rarr;</a>
+    <a class="post-nav-next" rel="next" href="{{ page.lower.permalink | safe }}">{{ page.lower.title | truncate(length=42, end='…') }} &rarr;</a>
     {%- endif %}
 </nav>
 {%- endif %}

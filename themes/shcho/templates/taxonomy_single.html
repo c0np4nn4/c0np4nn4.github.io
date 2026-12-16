@@ -10,8 +10,13 @@
 </header>
 
 <ul class="post-list">
-    {%- for page in paginator.pages | default(value=term.pages) %}
-    {{ post_macros::item(page=page) }}
+    {%- if paginator is defined -%}
+    {%- set listed_pages = paginator.pages -%}
+    {%- else -%}
+    {%- set listed_pages = term.pages -%}
+    {%- endif -%}
+    {%- for page in listed_pages %}
+    {{ <post_item page={page} /> }}
     {%- endfor %}
 </ul>
 

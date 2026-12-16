@@ -13,21 +13,20 @@ math = true
 밀러-라빈 소수판별법은 입력으로 주어진 수가 소수인지 아닌지 확률적으로 판별하는 알고리즘이다.
 
 # 1. 수학적 배경
-{{ alert(type="note", title="페르마의 소정리", icon="tip", text="
+{% <alert type="note" title="페르마의 소정리" icon="tip"> %}
 소수 $p$와 $p$의 배수가 아닌 정수 $a$에 대하여 다음 식이 성립한다.
 
 $$
 a^{p-1} \equiv 1 \pmod{p}
 $$
-") }}
+{% </alert> %}
 
-{{ alert(type="note", title="1의 자명하지 않은 제곱근 (non-trivial square roots of 1)", icon="tip", text="
+{% <alert type="note" title="1의 자명하지 않은 제곱근 (non-trivial square roots of 1)" icon="tip"> %}
 
 소수 $p$에 대해 $x^2 \equiv 1 \pmod{p}$를 만족하는 $x$의 값은 
 오직 $\lbrace 1, -1 \equiv p-1 \pmod{p} \rbrace$ 뿐이다.
 
-
-") }}
+{% </alert> %}
 
 # 2. 알고리즘 원리
 임의의 정수 $n>2$에 대한 소수 판별은 다음과 같이 진행된다.
@@ -65,7 +64,7 @@ $$
 실제로 계산해보면 위와 같이 MR test를 통과한다.   
 그런데, $2047 = 23 \times 89$인 합성수이므로 MR Test가 100%가 아님을 보여주는 반례이다.   
 
-{{ alert(type="tip", text="
+{% <alert type="tip"> %}
 
 - 덧붙여 여러 Base에 대해 합성수이지만 MR Test를 통과하는 교묘한 수를 ***Strong Pseudoprime number***라 부른다. 
 예를 들어, Base $2, 3, 5, 7$을 모두 통과하는 수는 3,215,031,751로 알려져 있다. 
@@ -76,6 +75,5 @@ $$
 [RMPT1995](https://www.unilim.fr/pages_perso/francois.arnault/documents/papers/RMPT1995.pdf) 를 참고할 수 있다.
 이 방법은 기본적으로 CRT(Chinese Remainder Theorem)와 카마이클 수(Carmichael number)를 활용한 방법이다.
 
-
-") }}
+{% </alert> %}
 

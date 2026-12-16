@@ -1,10 +1,8 @@
-{#- Responsive image with srcset. Usage:
-    {{ responsive_image(src="photo.jpg", alt="...", caption="...") }}
-#}
-{%- if page is defined -%}
+{% component responsive_image(src, alt, caption="", lazy=true, page={}, section={}, config={}) %}
+{%- if page and page.colocated_path is defined -%}
 {%- set source_image_path = page.colocated_path ~ src -%}
-{%- elif section is defined -%}
-{%- set colocated_path = section.relative_path | trim_end_matches(pat='_index.md') -%}
+{%- elif section and section.relative_path is defined -%}
+{%- set colocated_path = section.relative_path | trim_end(pat='_index.md') -%}
 {%- set source_image_path = colocated_path ~ src -%}
 {%- else -%}
 {%- set source_image_path = src -%}
@@ -21,7 +19,7 @@
 {%- for width in config.extra.responsive_images.widths -%}
 {%- if source_width >= width -%}
 {%- set resized_image = resize_image(path=source_image_path, width=width, op="fit_width", quality=80) -%}
-{%- set_global image_candidates = image_candidates | concat(with=resized_image.url ~ " " ~ width ~ "w") -%}
+{%- set_global image_candidates = [...image_candidates, resized_image.url ~ " " ~ width ~ "w"] -%}
 {%- endif -%}
 {%- endfor -%}
 
@@ -39,3 +37,4 @@
     <figcaption>{{ caption | markdown(inline=true) | safe }}</figcaption>
 </figure>
 {%- endif %}
+{% endcomponent responsive_image %}

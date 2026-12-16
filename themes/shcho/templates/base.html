@@ -1,5 +1,3 @@
-{%- import "macros/post.html" as post_macros -%}
-
 <!doctype html>
 <html lang="{{ lang }}">
 
@@ -16,7 +14,7 @@
     {%- if page is defined and page.description -%}
     {%- set desc = page.description -%}
     {%- elif page is defined and page.summary -%}
-    {%- set desc = page.summary | striptags | truncate(value=160) -%}
+    {%- set desc = page.summary | striptags | truncate(length=160) -%}
     {%- elif section is defined and section.description -%}
     {%- set desc = section.description -%}
     {%- endif -%}
@@ -40,7 +38,13 @@
     <script src="{{ get_url(path='js/katex.min.js', cachebust=true) }}" defer></script>
     {%- endif %}
 
-    {%- if page.extra.copy_button or section.extra.copy_button %}
+    {%- set wants_copy = false -%}
+    {%- if page is defined and page.extra is defined and page.extra.copy_button is defined and page.extra.copy_button -%}
+    {%- set wants_copy = true -%}
+    {%- elif section is defined and section.extra is defined and section.extra.copy_button is defined and section.extra.copy_button -%}
+    {%- set wants_copy = true -%}
+    {%- endif -%}
+    {%- if wants_copy %}
     <script src="{{ get_url(path='js/copy-code-to-clipboard.js', cachebust=true) }}" defer></script>
     {%- endif %}
 
@@ -61,14 +65,14 @@
     {%- if current_url %}
     <meta property="og:url" content="{{ current_url | safe }}">
     {%- endif %}
-    {%- if section is defined and section.extra.social_media_image.path %}
-    {%- set img_base = section.relative_path | trim_end_matches(pat='_index.md') -%}
+    {%- if section is defined and section.extra is defined and section.extra.social_media_image is defined and section.extra.social_media_image.path is defined %}
+    {%- set img_base = section.relative_path | trim_end(pat='_index.md') -%}
     {%- set img_path = img_base ~ section.extra.social_media_image.path -%}
     {%- set resized_image = resize_image(path=img_path, width=1200, height=675, op='fit') -%}
     <meta property="og:image" content="{{ resized_image.url | safe }}">
     <meta property="og:image:width" content="{{ resized_image.width }}">
     <meta property="og:image:height" content="{{ resized_image.height }}">
-    {%- if section.extra.social_media_image.alt_text %}
+    {%- if section.extra.social_media_image.alt_text is defined %}
     <meta property="og:image:alt" content="{{ section.extra.social_media_image.alt_text }}">
     {%- endif %}
     <meta name="twitter:card" content="summary_large_image">
@@ -82,11 +86,11 @@
             <a class="site-title" href="{{ config.base_url | safe }}">{{ config.title }}</a>
             <nav class="site-nav" aria-label="Main menu">
                 {%- for item in config.extra.main_menu | default(value=[]) -%}
-                {%- if item.url is starting_with('http') %}
+                {%- if item.url is starting_with(pat='http') %}
                 <a href="{{ item.url | safe }}" {% if item.new_tab %}target="_blank" {% endif %}>{{ item.name }}</a>
                 {%- else %}
                 <a href="{{ get_url(path=item.url, trailing_slash=true) | safe }}"
-                    {%- if current_path and current_path is starting_with('/' ~ item.url) %} class="active" {%- endif %}>{{ item.name }}</a>
+                    {%- if current_path and current_path is starting_with(pat='/' ~ item.url) %} class="active" {%- endif %}>{{ item.name }}</a>
                 {%- endif %}
                 {%- endfor %}
             </nav>

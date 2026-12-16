@@ -1,0 +1,17 @@
+{% component alert(type="info", title="", icon="", text="") %}
+{%- set t = type | default(value="info", boolean=true) -%}
+{%- set ttl = title | default(value=t | upper, boolean=true) -%}
+{%- set ic = icon | default(value=t, boolean=true) -%}
+{%- set body_text = text | default(value="", boolean=true) -%}
+{%- if not body_text -%}{%- set body_text = body | default(value="") -%}{%- endif -%}
+
+{%- set label_id = get_hash(literal=t ~ ttl ~ ic ~ body_text, sha_type=256) | truncate(length=8, end="") -%}
+
+<section class="alert {{ t }}" role="note" aria-labelledby="{{ label_id }}">
+    <div class="alert-icon alert-icon-{{ ic }}"></div>
+    <div class="alert-content" role="presentation">
+        <strong id="{{ label_id }}" class="alert-title" aria-hidden="true">{{ ttl | safe }}</strong>
+        {{ body_text | markdown | safe }}
+    </div>
+</section>
+{% endcomponent alert %}
